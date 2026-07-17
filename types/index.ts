@@ -20,5 +20,11 @@ export interface AnalyzeResponse {
     metadata: RepoMetadata;
     languages: LanguageStats;
     tree: TreeItem[];
+    treeTruncated: boolean;
     readme: string | null;
+}
+
+export interface TreeResult {
+    tree: TreeItem[];
+    truncated: boolean;
 }
