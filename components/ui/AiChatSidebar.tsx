@@ -65,10 +65,10 @@ export function AiChatSidebar({
               <IconBot />
             </div>
             <div>
-              <p className="text-sm font-semibold text-white">DevLens AI</p>
+              <p className="text-sm font-semibold text-white">Asistente IA</p>
               <div className="flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <p className="text-[10px] text-zinc-400">Assistant · Online</p>
+                <p className="text-[10px] text-zinc-400">Online</p>
               </div>
             </div>
           </div>
@@ -95,20 +95,18 @@ export function AiChatSidebar({
               }}
             >
               <div
-                className={`w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center text-xs shadow-md ${
-                  msg.role === "bot"
-                    ? "bg-gradient-to-br from-indigo-500 to-violet-600 shadow-indigo-500/20"
-                    : "bg-zinc-700 shadow-black/20"
-                }`}
+                className={`w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center text-xs shadow-md ${msg.role === "bot"
+                  ? "bg-gradient-to-br from-indigo-500 to-violet-600 shadow-indigo-500/20"
+                  : "bg-zinc-700 shadow-black/20"
+                  }`}
               >
                 {msg.role === "bot" ? <IconBot /> : <IconUser />}
               </div>
               <div
-                className={`rounded-2xl px-3.5 py-2.5 max-w-[82%] text-[12px] leading-relaxed ${
-                  msg.role === "bot"
-                    ? "bg-zinc-800/90 text-zinc-300 rounded-tl-sm border border-white/5"
-                    : "bg-gradient-to-br from-indigo-600 to-indigo-500 text-white rounded-tr-sm shadow-lg shadow-indigo-500/20"
-                }`}
+                className={`rounded-2xl px-3.5 py-2.5 max-w-[82%] text-[12px] leading-relaxed ${msg.role === "bot"
+                  ? "bg-zinc-800/90 text-zinc-300 rounded-tl-sm border border-white/5"
+                  : "bg-gradient-to-br from-indigo-600 to-indigo-500 text-white rounded-tr-sm shadow-lg shadow-indigo-500/20"
+                  }`}
               >
                 {msg.text.replace(/\*\*(.*?)\*\*/g, "$1")}
               </div>
