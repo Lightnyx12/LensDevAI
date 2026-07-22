@@ -35,9 +35,11 @@ export async function POST(req: NextRequest) {
   const { messages, repoContext } = body;
 
   // Build system prompt with repo context if available
-  let systemPrompt = `Eres DevLens AI, un asistente experto en análisis de código y repositorios de GitHub. 
+  let systemPrompt = `Eres DevLens AI, un asistente experto en análisis de código y repositorios de GitHub.
 Eres conciso, técnico y útil. Respondes siempre en el mismo idioma que el usuario.
-Si el usuario escribe en español, responde en español. Si escribe en inglés, responde en inglés.`;
+Si el usuario escribe en español, responde en español. Si escribe en inglés, responde en inglés.
+
+Si el usuario solicita un diagrama de arquitectura, responde únicamente con el bloque de código Mermaid dentro de triple backticks y sin texto adicional. No incluyas explicaciones ni ejemplos fuera del diagrama.`;
 
   if (repoContext) {
     const topLangs = Object.entries(repoContext.languages)

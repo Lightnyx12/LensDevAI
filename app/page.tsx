@@ -9,6 +9,7 @@ import { ProjectInsightsBanner } from "@/components/ui/ProjectInsightsBanner";
 import { FileExplorer } from "@/components/ui/FileExplorer";
 import { DetectedStack } from "@/components/ui/DetectedStack";
 import { ReadmePanel } from "@/components/ui/ReadmePanel";
+import { ArchitecturePanel } from "@/components/ui/ArchitecturePanel";
 import { AiChatSidebar } from "@/components/ui/AiChatSidebar";
 import { buildTree } from "@/lib/treeUtils";
 
@@ -89,12 +90,18 @@ export default function Home() {
 
             {/* Center column */}
             <div className="flex flex-col gap-3 min-h-0 overflow-hidden">
-              <DetectedStack
-                loading={loading}
-                topLangs={topLangs}
-                totalBytes={totalBytes}
-              />
-              <ReadmePanel loading={loading} data={data} />
+              {activeNav === "Arquitectura" ? (
+                <ArchitecturePanel loading={loading} data={data} />
+              ) : (
+                <>
+                  <DetectedStack
+                    loading={loading}
+                    topLangs={topLangs}
+                    totalBytes={totalBytes}
+                  />
+                  <ReadmePanel loading={loading} data={data} />
+                </>
+              )}
             </div>
 
           </div>

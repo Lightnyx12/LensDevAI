@@ -3,6 +3,7 @@ export interface RepoMetadata {
     description: string | null;
     owner: string;
     stars: number;
+    forks: number;
     language: string | null;
     url: string;
 }
