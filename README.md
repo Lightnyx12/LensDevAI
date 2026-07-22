@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+# 🔍 LensDevAI
 
-First, run the development server:
+**Análisis inteligente de repositorios de GitHub con IA integrada.**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+[![Next.js](https://img.shields.io/badge/Next.js-16.2-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=black)](https://tailwindcss.com/)
+[![OpenRouter](https://img.shields.io/badge/OpenRouter-IA-000000?style=for-the-badge&logo=openai&logoColor=white)](https://openrouter.ai/)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+[▶️ Empezar](#-instalación-rápida) · [🛠️ Uso](#-cómo-usarlo) · [📁 Estructura](#-arquitectura-del-proyecto)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+</div>
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## ✨ Características
 
-To learn more about Next.js, take a look at the following resources:
+| Funcionalidad | Descripción |
+| :--- | :--- |
+| 🧠 **Análisis por URL** | Ingresa la URL de un repo y extrae sus metadatos al instante. |
+| 🌳 **Árbol visual** | Explora la estructura de carpetas y archivos de forma interactiva. |
+| 📊 **Detección de Stack** | Identifica automáticamente los lenguajes y tecnologías utilizadas. |
+| 💬 **Chat contextual** | Un asistente de IA que responde preguntas basándose en el código del repositorio. |
+| 🎨 **UI Moderna** | Interfaz limpia, rápida y responsiva construida con Tailwind CSS. |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## ⚙️ Cómo funciona
 
-## Deploy on Vercel
+El flujo de datos de la aplicación sigue una arquitectura clara y escalable:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. **`app/page.tsx`** 🖥️ → Controla el estado de la UI, la lógica de análisis y el renderizado.
+2. **`app/api/analyze/route.ts`** 🔍 → Recibe la URL y orquesta la extracción de datos.
+3. **`lib/github.ts`** 🐙 → Utiliza `octokit` para obtener metadata, lenguajes, el árbol de archivos y el README.
+4. **`app/api/chat/route.ts`** 🤖 → Envía el contexto del repositorio junto con tu consulta a **OpenRouter**.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 🚀 Instalación rápida
+
+### 📋 Requisitos previos
+* ⚙️ Node.js 20+
+* 📦 npm
+* 🔑 Clave de API de [OpenRouter](https://openrouter.ai/)
+
+### ⬇️ Pasos
+
+1. **Clona e instala dependencias:**
+   ```bash
+   git clone <tu-url-del-repo>
+   cd lensdevai
+   npm install
