@@ -52,7 +52,7 @@ export default function Home() {
       <Sidebar
         activeNav={activeNav}
         onNavChange={(label) => {
-          if (label === "AI Chat") {
+          if (label === "Chat") {
             setAiChatOpen(true);
           } else {
             setActiveNav(label);
