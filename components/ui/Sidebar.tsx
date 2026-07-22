@@ -9,8 +9,8 @@ interface SidebarProps {
 
 const navItems = [
   { label: "Dashboard", icon: <IconGrid /> },
-  { label: "AI Chat", icon: <IconChat /> },
-  { label: "Architecture", icon: <IconArch /> },
+  { label: "Chat", icon: <IconChat /> },
+  { label: "Arquitectura", icon: <IconArch /> },
 ];
 
 export function Sidebar({ activeNav, onNavChange }: SidebarProps) {
