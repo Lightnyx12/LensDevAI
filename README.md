@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LensDevAI
 
-## Getting Started
+> LensDevAI es una herramienta visual para analizar repositorios de GitHub y preguntar sobre ellos con IA.
 
-First, run the development server:
+---
+
+## ✨ Qué hace
+
+- Analiza repositorios de GitHub a partir de su URL
+- Recupera metadata, idiomas, árbol de archivos y README
+- Muestra una vista del proyecto y la pila tecnológica detectada
+- Permite chatear con un asistente IA usando contexto del repositorio
+- UI moderna con Next.js, Tailwind CSS y componentes personalizados
+
+## 🚀 Cómo funciona
+
+- `app/page.tsx` gestiona la interfaz principal y la lógica del análisis
+- `app/api/analyze/route.ts` consulta GitHub para obtener datos del repositorio
+- `app/api/chat/route.ts` envía las preguntas a OpenRouter con contexto del repo
+- `lib/github.ts` usa `octokit` para obtener metadata, lenguajes, árbol y README
+
+## 🛠️ Requisitos
+
+- Node.js 20+
+- npm
+- Clave de API de OpenRouter
+
+## 📦 Instalación
+
+```bash
+npm install
+```
+
+## 🔑 Variables de entorno
+
+Crea un archivo `.env.local` en la raíz del proyecto con:
+
+```env
+OPENROUTER_API_KEY=tu_openrouter_api_key
+```
+
+## ▶️ Ejecución local
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Luego abre `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📌 Scripts útiles
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` — iniciar en modo desarrollo
+- `npm run build` — compilar para producción
+- `npm run start` — ejecutar la app de producción
+- `npm run lint` — revisar código con ESLint
 
-## Learn More
+## 📁 Estructura principal
 
-To learn more about Next.js, take a look at the following resources:
+- `app/` — interface principal y API routes
+- `components/` — componentes UI reutilizables
+- `lib/` — utilidades y lógica de GitHub
+- `types/` — tipos TypeScript
+- `public/` — recursos estáticos
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🧩 Dependencias principales
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `next` 16.2
+- `react` 19.2
+- `typescript` 5
+- `tailwindcss` 4
+- `octokit` para consultar GitHub
+- `@ai-sdk/openai` para el chat de IA
 
-## Deploy on Vercel
+## 💡 Uso
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Abre la aplicación en el navegador.
+2. Ingresa una URL pública de GitHub.
+3. Haz clic en analizar.
+4. Revisa los datos del proyecto y usa el chat para hacer preguntas.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## ℹ️ Nota
+
+El análisis usa llamadas públicas a GitHub. Si deseas mayor estabilidad, agrega autenticación de GitHub en `octokit`.
+
+---
+
+## 📄 Licencia
+
+Este repositorio no especifica una licencia.

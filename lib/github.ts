@@ -24,6 +24,7 @@ export async function getRepoMetadata(owner: string, repo: string): Promise<Repo
         description: data.description,
         owner: data.owner.login,
         stars: data.stargazers_count,
+        forks: data.forks_count,
         language: data.language,
         url: data.html_url,
     };

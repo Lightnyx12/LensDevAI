@@ -24,6 +24,31 @@ export const IconArch = () => (
   </svg>
 );
 
+export const IconRefresh = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4 4v6h6"/><path d="M20 20v-6h-6"/><path d="M5 9a7 7 0 0 1 14 0"/><path d="M19 15a7 7 0 0 1-14 0"/>
+  </svg>
+);
+
+export const IconAlertCircle = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>
+  </svg>
+);
+
+interface IconProps {
+  className?: string;
+}
+
+export const IconLoader = ({ className = "" }: IconProps) => (
+  <svg className={className} width="16" height="16" viewBox="0 0 38 38" stroke="currentColor" fill="none">
+    <g transform="translate(1 1)" strokeWidth="2">
+      <circle cx="18" cy="18" r="18" strokeOpacity="0.2" />
+      <path d="M36 18c0-9.94-8.06-18-18-18" strokeLinecap="round" />
+    </g>
+  </svg>
+);
+
 export const IconSettings = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
