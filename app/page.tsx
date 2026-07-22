@@ -7,10 +7,10 @@ import { Sidebar } from "@/components/ui/Sidebar";
 import { TopBar } from "@/components/ui/TopBar";
 import { ProjectInsightsBanner } from "@/components/ui/ProjectInsightsBanner";
 import { FileExplorer } from "@/components/ui/FileExplorer";
-import { RepositorySource } from "@/components/ui/RepositorySource";
 import { DetectedStack } from "@/components/ui/DetectedStack";
 import { ReadmePanel } from "@/components/ui/ReadmePanel";
-import { AiChat, type ChatMsg } from "@/components/ui/AiChat";
+import { AiChatSidebar } from "@/components/ui/AiChatSidebar";
+import type { ChatMsg } from "@/components/ui/AiChat";
 import { buildTree } from "@/lib/treeUtils";
 
 export default function Home() {
@@ -19,6 +19,7 @@ export default function Home() {
   const [error, setError] = useState<string | null>(null);
   const [data, setData] = useState<AnalyzeResponse | null>(null);
   const [activeNav, setActiveNav] = useState("Dashboard");
+  const [aiChatOpen, setAiChatOpen] = useState(false);
   const [chatInput, setChatInput] = useState("");
   const [chatMsgs, setChatMsgs] = useState<ChatMsg[]>([
     { role: "bot", text: "¡Hola! Analiza un repositorio de GitHub y te ayudo a entender su estructura, stack tecnológico y arquitectura." },
@@ -76,16 +77,41 @@ export default function Home() {
   return (
     <div className="flex h-screen bg-zinc-950 text-white overflow-hidden font-sans">
 
-      <Sidebar activeNav={activeNav} onNavChange={setActiveNav} />
+      <Sidebar
+        activeNav={activeNav}
+        onNavChange={(label) => {
+          if (label === "AI Chat") {
+            setAiChatOpen(true);
+          } else {
+            setActiveNav(label);
+          }
+        }}
+      />
+
+      {/* AI Chat Secondary Sidebar */}
+      <AiChatSidebar
+        open={aiChatOpen}
+        onClose={() => setAiChatOpen(false)}
+        messages={chatMsgs}
+        input={chatInput}
+        onInputChange={setChatInput}
+        onSend={handleSendChat}
+      />
 
       <div className="flex-1 flex flex-col overflow-hidden">
-        <TopBar />
+        <TopBar
+          url={url}
+          loading={loading}
+          error={error}
+          onUrlChange={setUrl}
+          onAnalyze={handleAnalyze}
+        />
 
         <div className="flex-1 overflow-hidden flex flex-col">
           <ProjectInsightsBanner data={data} topLangs={topLangs} />
 
           {/* Three-column grid */}
-          <div className="flex-1 grid grid-cols-[220px_1fr_260px] gap-3 p-4 pt-3 min-h-0 overflow-hidden">
+          <div className="flex-1 grid grid-cols-[220px_1fr] gap-3 p-4 pt-3 min-h-0 overflow-hidden">
 
             <FileExplorer
               loading={loading}
@@ -95,14 +121,6 @@ export default function Home() {
 
             {/* Center column */}
             <div className="flex flex-col gap-3 min-h-0 overflow-hidden">
-              <RepositorySource
-                url={url}
-                loading={loading}
-                error={error}
-                data={data}
-                onUrlChange={setUrl}
-                onAnalyze={handleAnalyze}
-              />
               <DetectedStack
                 loading={loading}
                 topLangs={topLangs}
@@ -110,13 +128,6 @@ export default function Home() {
               />
               <ReadmePanel loading={loading} data={data} />
             </div>
-
-            <AiChat
-              messages={chatMsgs}
-              input={chatInput}
-              onInputChange={setChatInput}
-              onSend={handleSendChat}
-            />
 
           </div>
         </div>
