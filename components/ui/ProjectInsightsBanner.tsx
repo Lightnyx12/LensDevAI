@@ -38,9 +38,9 @@ export function ProjectInsightsBanner({ data, topLangs }: ProjectInsightsBannerP
       </div>
 
       {data && (
-        <div className="w-56 flex-shrink-0 bg-indigo-500/10 border border-indigo-500/20 rounded-lg p-3">
+        <div className="w-xl flex-shrink-0 bg-indigo-500/10 border border-indigo-500/20 rounded-lg p-3">
           <div className="flex items-center gap-1.5 mb-1.5">
-            <span className="text-indigo-400 text-[10px] font-semibold uppercase tracking-wider">✦ AI Summary</span>
+            <span className="text-indigo-400 text-[15px] font-semibold uppercase tracking-wider">📝 Resumen </span>
           </div>
           <p className="text-xs text-zinc-300 leading-relaxed">
             {data.readme

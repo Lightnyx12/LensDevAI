@@ -16,9 +16,8 @@ export function TopBar({ url, loading, error, onUrlChange, onAnalyze }: TopBarPr
       {/* Repository URL input — center */}
       <div className="flex-1 flex items-center gap-2 max-w-2xl">
         <div
-          className={`flex-1 flex items-center gap-2 bg-zinc-800/80 border rounded-lg px-3 py-2 transition-colors ${
-            error ? "border-red-500/50" : "border-white/5 focus-within:border-indigo-500/50"
-          }`}
+          className={`flex-1 flex items-center gap-2 bg-zinc-800/80 border rounded-lg px-3 py-2 transition-colors ${error ? "border-red-500/50" : "border-white/5 focus-within:border-indigo-500/50"
+            }`}
         >
           <span className="text-zinc-500 flex-shrink-0">
             <IconLink />
@@ -54,7 +53,7 @@ export function TopBar({ url, loading, error, onUrlChange, onAnalyze }: TopBarPr
               <path d="M21 12a9 9 0 1 1-6.219-8.56" />
             </svg>
           )}
-          {loading ? "Analyzing..." : "Analyze →"}
+          {loading ? "Analizando..." : "Analizar"}
         </button>
       </div>
 
